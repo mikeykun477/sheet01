@@ -57,7 +57,7 @@ return op==='='?!c:op==='<>'?!!c:op==='<'?c<0:op==='>'?c>0:op==='<='?c<=0:c>=0}a
 if(op==='/'&&b===0)th(DV)
 if(op==='^'&&a===0&&b<=0)th(b===0?NU:DV)
 return{'+':a+b,'-':a-b,'*':a*b,'/':a/b,'^':a**b}[op]}case'c':{var nm=n[1],ag=n[2],L=ag.length,a0=ag[0],a1=ag[1],TI=i=>tn(ev(ag[i]))|0,EV=i=>ev(ag[i])
-switch(nm){case'SUM':case'AVERAGE':case'MIN':case'MAX':case'COUNT':case'CONCAT':{if(!L)th(VL)
+switch(nm){case'SUM':case'AVERAGE':case'MIN':case'MAX':case'COUNT':case'CONCAT':{
 var md=nm==='COUNT'?1:nm==='CONCAT'?2:0,ns=[],ct=0,ou='',nl,s,
 pc=md===0?(v,rf)=>{if(rf&&IE(v))throw v;rf?isN(v)&&ns.push(v):ns.push(tn(v))}:md===1?(v,rf)=>{if(isN(v)||!rf&&isB(v))ct++;else if(!rf&&isS(v))try{tn(v);ct++}catch{}}:(v,rf)=>{if(IE(v))throw v;ou+=tt(v)}
 for(var a of ag)if(a[0]==='g')for(var v of rc(a))pc(v,1)
@@ -65,20 +65,19 @@ else{var v;if(md===1){try{v=ev(a)}catch{v=null}}else v=ev(a);pc(v,0)}if(md)retur
 nl=ns.length
 if(nm==='MIN'||nm==='MAX')return nl?(nm==='MIN'?mn:mx)(...ns):0
 s=ns.reduce((a,b)=>a+b,0)
-if(nm==='SUM')return s;if(!nl)th(DV);return s/nl}case'IF':if(L<2||L>3)th(VL);return tb(EV(0))?EV(1):L>2?EV(2):false
-case'VLOOKUP':case'MATCH':{if(nm==='MATCH'?L<2||L>3:L<3||L>4)th(VL)
+if(nm==='SUM')return s;if(!nl)th(DV);return s/nl}case'IF':return tb(EV(0))?EV(1):L>2?EV(2):false
+case'VLOOKUP':case'MATCH':{
 var v=EV(0),c1=a1[1],r1=a1[2],w=a1[3]||1,h=a1[4]||1,ls,tp,col,ap,cd=-1,fd=-1,idx
-if(v===null)th('#N/A');if(a1[0]!=='g')th(VL)
-if(nm==='MATCH'){tp=L>2?Math.sign(TI(2)):1;if(w>1&&h>1)th('#N/A');ls=rc(a1)}else{col=TI(2);ap=L>3?tb(EV(3)):true;if(col<1)th(VL);if(col>w)th('#REF!');ls=rc(['g',c1,r1,1,h]);tp=ap?1:0}
+if(nm==='MATCH'){tp=L>2?Math.sign(TI(2)):1;ls=rc(a1)}else{col=TI(2);ap=L>3?tb(EV(3)):true;ls=rc(['g',c1,r1,1,h]);tp=ap?1:0}
 for(var[i,cl]of ls.entries()){if(cl===null||IE(cl)||rk(cl)!==rk(v))continue;var c=cmp(cl,v)
 if(tp===0){if(c===0){fd=i;break}}else if(tp===1?c>0:c<0)break;else cd=i}idx=tp===0?fd:cd;if(idx<0)th('#N/A')
-return nm==='MATCH'?idx+1:cvT(c1+col-1,r1+idx)}case'INDEX':{if(L<2||L>3)th(VL);if(a0[0]!=='g')th(VL)
+return nm==='MATCH'?idx+1:cvT(c1+col-1,r1+idx)}case'INDEX':{
 var c1=a0[1],r1=a0[2],w=a0[3]||1,h=a0[4]||1,a=TI(1),row=a,col=1
-if(L>2)col=TI(2);else if(h===1&&w>1){row=1;col=a}
-if(row<1||col<1)th(VL);if(row>h||col>w)th('#REF!');return cvT(c1+col-1,r1+row-1)}case'LEFT':case'RIGHT':case'LEN':{if(nm==='LEN'?L!==1:L>2)th(VL)
+if(L>2)col=TI(2)
+if(row<1||col<1)th(VL);if(row>h||col>w)th('#REF!');return cvT(c1+col-1,r1+row-1)}case'LEFT':case'RIGHT':case'LEN':{
 var s=tt(EV(0)),cnt
 if(nm==='LEN')return s.length
-cnt=L>1?TI(1):1;if(cnt<0)th(VL)
+cnt=L>1?TI(1):1
 return nm==='LEFT'?s.slice(0,cnt):cnt>=s.length?s:s.slice(s.length-cnt)}case'DATE':case'YEAR':case'MONTH':case'DAY':{var y,m,d,sr,s,dt
 if(nm==='DATE'){[y,m,d]=[TI(0),TI(1),TI(2)]
 if(y<1900||y>9999)th(NU)
